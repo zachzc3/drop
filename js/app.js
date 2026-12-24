@@ -59,6 +59,7 @@ function refresh() {
       items = all.filter(i => !old.includes(i));
       $('feed-error').textContent = '';
       render();
+      addPreviews();
       if (old.length) await api.remove(old).catch(e => console.warn('Cleanup will retry next time', e));
     } catch (e) {
       $('feed-error').textContent = explain(e);
@@ -68,6 +69,26 @@ function refresh() {
     }
   })();
   return refreshing;
+}
+
+// Make missing previews, one at a time. Each photo is tried once per visit, because some browsers
+// can't read some formats (Chrome on Windows can't open HEIC).
+const tried = new Set();
+let making = false;
+async function addPreviews() {
+  if (making || !api.addThumb) return;
+  making = true;
+  let made = false;
+  try {
+    for (let i; signedIn && (i = items.find(x => x.kind === 'file' && isImage(x) && !x.thumbPath && !tried.has(x.id) && !removing.has(x.id)));) {
+      tried.add(i.id);
+      try {
+        const thumb = await makeThumb(await blobOf(i));
+        if (thumb && signedIn) { await api.addThumb(i, thumb); made = true; }
+      } catch (e) { console.warn('No preview for', i.id, e); }
+    }
+  } finally { making = false; }
+  if (made) refresh();
 }
 
 const dayStart = t => new Date(t).setHours(0, 0, 0, 0);

@@ -111,6 +111,15 @@ export async function addFile(file, thumb, source) {
   }
 }
 
+// Photos sent by the iPhone shortcut arrive without a preview
+export async function addThumb(item, thumb) {
+  const path = `${user.id}/${item.id}/thumb.jpg`;
+  const { error } = await files().upload(path, thumb, { contentType: 'image/jpeg' });
+  if (error && !/exists|duplicate/i.test(error.message)) throw error;   // another device got there first
+  const rows = check(await db.from('drops').update({ thumb_path: path }).eq('id', item.id).select('id'));
+  if (!rows.length) await files().remove([path]);   // deleted meanwhile
+}
+
 export async function getBlob(item) {
   return check(await files().download(item.path));
 }
