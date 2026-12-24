@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; img-src 'self' blob: data: https://*.supabase.co; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffc72c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Drop">
+<title>Drop</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1>Drop</h1>
+  <button id="signout" class="quiet" hidden>Sign out</button>
+</header>
+
+<p id="demo" class="demo" hidden>Demo: everything stays in this browser, so your phone and computer aren’t linked yet.</p>
+<p id="loading" class="loading">Opening Drop…</p>
+
+<form id="signin" class="signin" hidden>
+  <h2>Sign in</h2>
+  <label>Email <input name="email" type="email" autocomplete="username" required></label>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="send">Sign in</button>
+  <p id="signin-error" class="error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <form id="composer" class="composer">
+    <label for="text" class="sr">Note</label>
+    <textarea id="text" rows="4" placeholder="Write a note or paste a link"></textarea>
+    <ul id="tray" class="tray" hidden></ul>
+    <div class="attach">
+      <button type="button" id="pick-photos">Photos</button>
+      <button type="button" id="pick-files">Files</button>
+      <button type="button" id="paste">Paste</button>
+    </div>
+    <button id="send" class="send" disabled>Send</button>
+    <p id="status" class="status" role="status"></p>
+    <input id="photos" type="file" accept="image/*,video/*" multiple hidden>
+    <input id="files" type="file" multiple hidden>
+  </form>
+
+  <section class="feed" aria-label="Your items">
+    <div class="feed-head">
+      <p id="count"></p>
+      <button id="download-all" class="quiet" hidden>Download all</button>
+    </div>
+    <p id="feed-error" class="error" role="alert"></p>
+    <div id="list"></div>
+    <div id="empty" class="empty" hidden>
+      <h2>Nothing here yet</h2>
+      <p>Send a note or a photo from either device and it shows up here.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer" class="viewer" aria-label="Photo">
+  <button id="viewer-close">Close</button>
+  <img id="viewer-img" alt="">
+</dialog>
+<div id="toast" class="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<div id="dropzone" class="dropzone" hidden>Let go to add these files</div>
+</body>
+</html>
